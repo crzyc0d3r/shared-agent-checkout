@@ -1,0 +1,9 @@
+{
+  "name": "shared-agent-checkout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Explore a shared agent room with human decisions and a tested international checkout.",
+  "engines": { "node": ">=22.12" },
+  "scripts": { "start": "node server.js", "test": "node --test" }
+}
