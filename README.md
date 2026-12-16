@@ -21,19 +21,7 @@ Normalization accepts lowercase, outer whitespace and repeated whitespace at the
 
 ## Flow
 
-```mermaid
-flowchart TD
-    Ticket[Human posts ticket] --> PM[Product agent summarizes]
-    PM --> Diagnosis[Engineer owner requests read-only diagnosis]
-    Diagnosis --> Decision[Product owner selects US, UK and Canada]
-    Decision --> Spec[Product agent writes acceptance criteria]
-    Spec --> Implement[Engineer owner requests implementation]
-    Implement --> Tests[Real postcode acceptance checks]
-    Tests --> Report[Product agent checks report against spec]
-    Report --> Review[Human reviews source and signs off]
-    Browser[Browser checkout] --> HTTP[Loopback HTTP app]
-    HTTP --> Validator[Original or fixed postcode validator]
-```
+![Product and engineering agents coordinate a postcode fix, verify it against the agreed markets and hand the source back for approval.](docs/architecture.svg)
 
 The server, rather than the message text, enforces action order, designated human roles, the explicit country decision and optimistic revisions. A stale event cannot repeat a step. The implementation step runs eight acceptance cases directly against the fixed function; `npm test` adds broader postcode, permission, replay and HTTP checks. The report review checks the report, not the code diff; a human still reviews the source.
 
